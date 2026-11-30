@@ -7,7 +7,7 @@
     import {ltiContext} from "../../../stores/lti";
     import EntityHeaderNotification from "../EntityHeaderNotification.svelte";
     import CopyEntityIDDialog from "./CopyEntityIDDialog.svelte";
-
+    import {config} from "../../../util/config";
     export let badgeclass = {};
 
     let showInviteDialog = false;
@@ -21,10 +21,7 @@
         sisIntegrationEnabled = badgeclass.issuer.faculty.institution.sisIntegrationEnabled && !badgeclass.directAwardingDisabled;
     });
 
-    const publicUrl = () => {
-        const loc = window.location;
-        return loc.protocol + "//" + location.hostname + (location.port ? ":" + location.port : "") + "/public/" + badgeclass.entityId;
-    }
+    const publicUrl =  config.backpackUrl + "/public/" + badgeclass.entityId
 
     const copiedLink = () => {
         showInviteDialog = false;
@@ -137,7 +134,7 @@
     <InviteDialog
             copied={copiedLink}
             cancel={() => showInviteDialog = false}
-            publicUrl={publicUrl()}/>
+            publicUrl={publicUrl}/>
 {/if}
 {#if showCopyEntityIDialog}
     <CopyEntityIDDialog
@@ -145,5 +142,3 @@
             cancel={() => showCopyEntityIDialog = false}
             entityId={badgeclass.entityId}/>
 {/if}
-
-
