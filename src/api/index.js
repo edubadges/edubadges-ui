@@ -18,12 +18,9 @@ function validateResponse(res, method, showErrorDialog) {
         return res.json();
     }
 
-    const status = res.status.toString();
-    if (status.startsWith("4") || status.startsWith("5")) {
-        if (showErrorDialog) {
-            showMainErrorDialog.set(true);
-        }
-        throw res.json();
+    if (!res.ok) {
+        if (showErrorDialog) showMainErrorDialog.set(true);
+        throw res;
     }
 }
 
