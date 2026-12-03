@@ -26,9 +26,9 @@
         requestLoginToken(service, true);
     };
 
-    const loadInstitution = (attempt = 1) =>
+    const loadInstitution = (retry = true) =>
         fetchRawCurrentInstitution().catch(e => {
-            if (attempt < 2) return new Promise(r => setTimeout(r, 500)).then(() => loadInstitution(attempt + 1));
+            if (retry) return new Promise(r => setTimeout(r, 500)).then(() => loadInstitution(false));
             throw e;
         });
 
