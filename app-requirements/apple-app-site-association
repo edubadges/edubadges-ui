@@ -10,7 +10,8 @@
           { "/": "/public/institutions/*", "exclude": true },
           { "/": "/public/faculties/*", "exclude": true },
           { "/": "/public/issuers/*", "exclude": true },
-          { "/": "/public/*" }
+          { "/": "/public/*" },
+          { "/": "/direct-awards" }
         ]
       }
     ]
