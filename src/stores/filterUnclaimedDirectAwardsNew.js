@@ -72,8 +72,8 @@ export const tree = derived(
         return {
             directAwards: filteredDirectAwards,
             search: search,
-            faculties: sort(faculties, true),
-            issuers: sort(issuers, true),
+            faculties: sort(faculties, false),
+            issuers: sort(issuers, false),
             badgeClasses: sort(badgeClasses, true)
         };
     });
