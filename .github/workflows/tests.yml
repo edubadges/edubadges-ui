@@ -3,7 +3,7 @@ name: Run tests and build
 on:
   push:
     branches-ignore:
-      - build
+      - 'build/*'
 
 permissions:
   contents: write
@@ -20,21 +20,24 @@ jobs:
       - run: yarn install --frozen-lockfile
       - run: yarn build
       - run: yarn test
-      - name: Save build in build branch - dev dir
-        uses: sylvanld/action-storage@v1
+      - name: Save build in build/dev branch
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
+        if: github.ref == 'refs/heads/develop'
         with:
-          src: public
-          dst: dev
-          storage-branch: build
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          publish_branch: build/dev
+          force_orphan: true
           comment: Save dev build
-      - name: Removing previous build
-        run: |
-          rm -rf public
+      - name: Remove previous build
+        run: rm -rf public
       - run: yarn build:prod
-      - name: Save prod build in build branch - prod dir
-        uses: sylvanld/action-storage@v1
+      - name: Save prod build in build/prod branch
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
+        if: github.ref == 'refs/heads/master'
         with:
-          src: public
-          dst: prod
-          storage-branch: build
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          publish_branch: build/prod
+          force_orphan: true
           comment: Save prod build
