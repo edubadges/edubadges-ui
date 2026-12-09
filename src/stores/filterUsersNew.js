@@ -126,8 +126,8 @@ export const userTree = derived(
         allIssuers.forEach(issuer => issuer.count += institutionAdminCount);
 
         return {
-            faculties: sort(allFaculties, true),
-            issuers: sort(allIssuers, true),
+            faculties: sort(allFaculties, false),
+            issuers: sort(allIssuers, false),
             roles: roles,
             users: users
         };

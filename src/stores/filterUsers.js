@@ -209,8 +209,8 @@ export const userTree = derived(
         tree.users = filterBySearch(tree.users, userSearch);
 
         return {
-            faculties: sort(institution.faculties, true).filter(fac => fac.count - tree.roles.find(el => el.role === staffType.INSTITUTION_STAFF).count),
-            issuers: sort(issuers, true).filter(iss => iss.count - tree.roles.find(el => el.role === staffType.INSTITUTION_STAFF).count),
+            faculties: sort(institution.faculties, false).filter(fac => fac.count - tree.roles.find(el => el.role === staffType.INSTITUTION_STAFF).count),
+            issuers: sort(issuers, false).filter(iss => iss.count - tree.roles.find(el => el.role === staffType.INSTITUTION_STAFF).count),
             roles: tree.roles,
             users: tree.users
         };

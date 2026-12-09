@@ -26,6 +26,12 @@
         requestLoginToken(service, true);
     };
 
+    const loadInstitution = (retry = true) =>
+        fetchRawCurrentInstitution().catch(e => {
+            if (retry) return new Promise(r => setTimeout(r, 500)).then(() => loadInstitution(false));
+            throw e;
+        });
+
     onMount(() => {
         const urlSearchParams = new URLSearchParams(window.location.search);
         authError = urlSearchParams.get("authError");
@@ -36,25 +42,31 @@
 
         if (!authError) {
             const token = urlSearchParams.get("authToken");
+            history.replaceState(null, "", "/auth/login/")  // remove token from url
             $authToken = token;
             $userLoggedIn = true;
             redirectTo = $redirectPath || "/";
-            fetchRawCurrentInstitution()
-                .then(res => {
-                    const institution = res.current_institution;
-                    institution.permissions = res.permissions;
-                    $currentInstitution = translatePropertiesRawQueries(institution);
-                    if (redirectTo === "/login") {
-                        redirectTo = "/";
-                    }
-                    let revalidateName = urlSearchParams.get("revalidate-name");
-                    if (revalidateName) {
-                        //server side signal that the eduID account is not linked anymore
-                        showNoValidatedName = true;
-                    } else {
-                        navigate(redirectTo);
-                    }
-                })
+
+            loadInstitution()
+            .then(res => {
+                const institution = res.current_institution;
+                institution.permissions = res.permissions;
+                $currentInstitution = translatePropertiesRawQueries(institution);
+                if (redirectTo === "/login") {
+                    redirectTo = "/";
+                }
+                let revalidateName = urlSearchParams.get("revalidate-name");
+                if (revalidateName) {
+                    //server side signal that the eduID account is not linked anymore
+                    showNoValidatedName = true;
+                } else {
+                    navigate(redirectTo);
+                }
+            })
+            .catch(e => {
+                console.error("Loading current institution failed", e);
+                navigate(redirectTo);   // App.svelte haalt de instelling later opnieuw op, of toont een nette fout
+            });
         } else {
             $userLoggedIn = "";
             code = urlSearchParams.get("code") || "1";

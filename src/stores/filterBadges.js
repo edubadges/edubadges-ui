@@ -26,7 +26,10 @@ export const filterBySearch = (badgeclasses, search) => {
 }
 
 export const sort = (collection, count = false) => {
-    return !collection ? [] : collection.sort((a, b) => count ? b.count - a.count || a.name.localeCompare(b.name) : a.name.localeCompare(b.name));
+    return !collection ? [] : collection.sort((a, b) => count
+        ? b.count - a.count || a.name.localeCompare(b.name, I18n.locale, { sensitivity: "base" })
+        : a.name.localeCompare(b.name, I18n.locale, { sensitivity: "base" })
+    );
 }
 
 export const sortCreatedAt = collection => !collection ? [] : collection.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
@@ -166,8 +169,8 @@ export const tree = derived(
         });
 
         return {
-            faculties: sort(tree.faculties, true),
-            issuers: sort(tree.issuers, true),
+            faculties: sort(tree.faculties, false),
+            issuers: sort(tree.issuers, false),
             badgeClasses: sortedBadgeClassesFiltered,
             paginatedBadges: sortedBadgeClassesFiltered.slice((minimalPage - 1) * catalogPageCount, minimalPage * catalogPageCount),
             page: minimalPage,

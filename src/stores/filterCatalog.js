@@ -168,10 +168,10 @@ export const tree = derived(
             paginatedBadges: sortedBadgeClasses.slice((minimalPage - 1) * catalogPageCount, minimalPage * catalogPageCount),
             page: minimalPage,
             educationLevels: sort(educationLevels, true),
-            institutions: sort(institutions, true),
-            faculties: sort(faculties, true),
-            issuers: sort(issuers, true),
-            virtualOrganisations: sort(virtualOrganisations, true),
+            institutions: sort(institutions, false),
+            faculties: sort(faculties, false),
+            issuers: sort(issuers, false),
+            virtualOrganisations: sort(virtualOrganisations, false),
             badgeClassTypes: sort(badgeClassTypes, true)
         };
     });
