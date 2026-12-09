@@ -151,8 +151,8 @@ export const tree = derived(
 
         sortedBadgeClasses = sortedBadgeClasses.filter(badge => filterArchived ? badge.archived : !badge.archived);
         const results = {
-            faculties: sort(faculties, true),
-            issuers: sort(issuers, true),
+            faculties: sort(faculties, false),
+            issuers: sort(issuers, false),
             badgeClasses: sortedBadgeClasses,
             paginatedBadges: sortedBadgeClasses.slice((minimalPage - 1) * catalogPageCount, minimalPage * catalogPageCount),
             page: minimalPage,
