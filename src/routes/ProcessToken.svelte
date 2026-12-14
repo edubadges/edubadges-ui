@@ -29,7 +29,7 @@
     const loadInstitution = (retry = true) =>
         fetchRawCurrentInstitution().catch(e => {
             if (retry) return new Promise(r => setTimeout(r, 500)).then(() => loadInstitution(false));
-            throw e;
+            throw new Error(e);
         });
 
     onMount(() => {
@@ -72,9 +72,7 @@
             code = urlSearchParams.get("code") || "1";
             adminEmail = urlSearchParams.get("admin_email") || "";
             adminEmailHTML = I18n.t("authError.adminEmail", {email: adminEmail});
-
         }
-
     });
 </script>
 
