@@ -714,14 +714,12 @@ export function disinviteUser(provisionmentId) {
 export function createDirectAwards(
     directAwards,
     badgeclass,
-    bulkAward,
     scheduled_at = null,
     enableAwardOnEmail = false
 ) {
     const path = `${serverUrl}/directaward/create`;
     const payload = {
         notify_recipients: true,
-        batch_mode: bulkAward,
         scheduled_at: scheduled_at,
         badgeclass: badgeclass.entityId,
         identifier_type: enableAwardOnEmail ? "email" : "eppn",

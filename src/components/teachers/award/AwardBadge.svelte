@@ -209,7 +209,7 @@
         if (invariant(directAwards)) {
             return;
         }
-        createDirectAwards(directAwards, badgeclass, false, enableScheduling ? new Date(scheduledAt) : null,
+        createDirectAwards(directAwards, badgeclass, enableScheduling ? new Date(scheduledAt) : null,
             enableAwardOnEmail)
             .then(() => {
                 refresh(() => setTimeout(() => navigate(`/badgeclass/${badgeclass.entityId}/awarded`), 75));
