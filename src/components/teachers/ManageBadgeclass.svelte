@@ -3,7 +3,7 @@
     import {navigate, Route, Router} from "svelte-routing";
     import {BadgeClassHeader, BadgeclassUserManagement, Breadcrumb, InviteUser} from "../teachers";
     import {Overview} from "./badgeclass";
-    import {importIcon, overview, userManagementIcon} from "../../icons";
+    import {overview, userManagementIcon} from "../../icons";
     import {queryData} from "../../api/graphql";
     import {alignments, headerStaff} from "../../api/queries";
     import I18n from "i18n-js";
@@ -16,7 +16,7 @@
     import {flash} from "../../stores/flash";
     import Modal from "../forms/Modal.svelte";
     import {archiveBadgeclass} from "../../api";
-    import BadgeclassLTI from "./badgeclass/BadgeclassLTI.svelte";
+
     import {config} from "../../util/config";
 
     export let entityId;
@@ -28,7 +28,6 @@
     let permissions;
     let publicInstitutions = [];
     let allowedIssuers;
-    let ltiCourse;
 
     let contentType;
     let loaded;
@@ -104,7 +103,6 @@
             nameDutch,
             imageDutch,
             imageEnglish,
-            ltiEnabled,
             sisIntegrationEnabled
           }
         }
@@ -131,16 +129,6 @@
         mayAward
       }
     },
-    ltiCourse(badgeClassId: $entityId) {
-      entityId,
-      createdAt,
-      identifier,
-      title,
-      label,
-      tool {
-        id, title, description, issuer
-      }
-    }
   }`;
 
     const refresh = () => {
@@ -149,16 +137,6 @@
             publicInstitutions = res.publicInstitutions;
             allowedIssuers = res.issuers;
             badgeclass = res.badgeClass;
-            ltiCourse = res.ltiCourse;
-            const ltiTabPresent = tabs.some(t => t.entity === "lti")
-            if (!ltiTabPresent && badgeclass.issuer.faculty.institution.ltiEnabled) {
-                tabs = [...tabs, {
-                    entity: "lti",
-                    href: `/manage/badgeclass/${entityId}/lti`,
-                    icon: importIcon
-                }]
-            }
-
             translateProperties(badgeclass.issuer);
             translateProperties(badgeclass.issuer.faculty);
             translateProperties(badgeclass.issuer.faculty.institution);
@@ -299,9 +277,7 @@
             <Route path="/user-management">
                 <BadgeclassUserManagement entity={entityType.BADGE_CLASS} {entityId}/>
             </Route>
-            <Route path="/lti">
-                <BadgeclassLTI {badgeclass} {ltiCourse} {refresh} {mayUpdatePermission}/>
-            </Route>
+
         </Router>
     </div>
 {:else}
