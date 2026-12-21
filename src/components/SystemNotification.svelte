@@ -10,7 +10,7 @@
         notificationsMarkUp = systemNotifications.map(notification => {
             const localeNotification = I18n.locale === "en" ? notification.notificationEn :
                 notification.notificationNl;
-            return localeNotification.replace(/\r\n/g, "<br/>")
+            return localeNotification.replace(/\r\n/g, "<br>")
         });
     })
 
@@ -20,15 +20,18 @@
         display: flex;
         flex-direction: column;
         padding: 20px 40px 0 40px;
+        max-width: 1400px;
+        align-items: center;
+        margin: 10px auto;
     }
 
     .notification {
         display: flex;
         align-items: center;
         padding: 15px;
-        background-color: var(--yellow-light);
+        background-color: #fef695; /* var(--yellow-light); */
         border-radius: 8px;
-        box-shadow: 0 2px 0 1px var(--yellow-medium);
+        box-shadow: 0 2px 0 1px #fedb00; /* var(--yellow-medium); */
         font-size: 18px;
         line-height: 22px;
 
@@ -38,7 +41,7 @@
 
         span.icon {
             margin-right: 25px;
-            color: var(--red-strong-dark);
+            color: #8e0101; /* var(--red-strong-dark); */
 
             :global(svg) {
                 width: 30px;
