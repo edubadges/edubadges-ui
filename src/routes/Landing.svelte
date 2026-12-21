@@ -9,11 +9,15 @@
     import portal from "../img/portal.png";
     import medal from "../img/medal.svg";
 
+    import {onMount} from "svelte";
     import {config} from "../util/config";
     import {getService} from "../util/getService";
     import {requestLoginToken} from "../api";
+    import {queryData} from "../api/graphql";
     import {redirectPath, userRole} from "../stores/user";
     import {role} from "../util/role";
+    import {isEmpty} from "../util/utils";
+    import SystemNotification from "../components/SystemNotification.svelte";
 
     const changeLanguage = lang => () => {
         lang = ["en", "nl"].indexOf(lang) > -1 ? lang : "en";
@@ -36,6 +40,13 @@
         const validateName = urlSearchParams.get("validateName");
         requestLoginToken(service, validateName === "true" || path.indexOf("direct-awards") > -1, force);
     };
+
+    let systemNotifications = [];
+
+    onMount(() => {
+        queryData(`query { systemNotifications { notificationEn, notificationNl } }`)
+            .then(res => { systemNotifications = res.systemNotifications; });
+    });
 </script>
 
 <style lang="css">
@@ -433,6 +444,9 @@
             </div>
         </div>
     </nav>
+    {#if !isEmpty(systemNotifications)}
+        <SystemNotification systemNotifications={systemNotifications}/>
+    {/if}
     <main>
         <section class="section-bewaren">
             <article>
