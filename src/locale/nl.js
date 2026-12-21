@@ -1531,7 +1531,7 @@ I18n.translations.nl = {
         collectionBadgeInstances: "Selecteer alle edubadges die je in deze collectie wilt plaatsen.",
         importedBadgeEmail: "Je email die is gebruikt op het moment dat deze edubadge aan je werd uitgereikt",
         importedBadgeImageUrl: "De URL met de edubadge JSON informatie",
-        importedBadgeImage: "Een png of svg edubadge afbeelding",
+        importedBadgeImage: "Een png edubadge afbeelding",
         awardScheduling:
             "Voer de datum in waarop de e-mails zullen worden verzonden naar de gebruikers aan wie de edubadge is toegekend.",
         enableAwardOnEmail:
@@ -1815,7 +1815,7 @@ I18n.translations.nl = {
         importWindow: {
             title: "Importeer je externe badge",
             question: "Upload een edubadge afbeelding die je hebt ontvangen van een externe issuer.",
-            disclaimer: "Badge afbeelding moet een svg of png formaat zijn.",
+            disclaimer: "Badge afbeelding moet in .png formaat zijn.",
             submit: "Importeer badge",
             urlPlaceholder: "https://api.eu.badgr.io/public/assertions/-kDl8isfQoKrMHrqOx5Thw",
             urlInfo: "Of paste een URL waar de edubadge wordt gehosted.",
