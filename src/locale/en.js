@@ -1524,7 +1524,7 @@ I18n.translations.en = {
         collectionBadgeInstances: "Select all the edubadges you want to put in this collection",
         importedBadgeEmail: "Your email that was used when this edubadge was issued",
         importedBadgeImageUrl: "The URL to the edubadge JSON data",
-        importedBadgeImage: "The png or svg edubadge image file",
+        importedBadgeImage: "The png edubadge image file",
         awardScheduling:
             "Enter a scheduling date to set the date / time when the emails will be sent out to the users who are awarded the edubadge",
         enableAwardOnEmail:
@@ -1803,7 +1803,7 @@ I18n.translations.en = {
         importWindow: {
             title: "Import your external badge",
             question: "Upload an edubadge image that you’ve acquired from an external issuer.",
-            disclaimer: "Badge image must be in either .svg or .png format.",
+            disclaimer: "Badge image must be in .png format.",
             submit: "Import Badge",
             urlPlaceholder: "https://api.eu.badgr.io/public/assertions/-kDl8isfQoKrMHrqOx5Thw",
             urlInfo: "Or paste the URL where the badge is hosted.",
