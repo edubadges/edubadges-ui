@@ -93,7 +93,7 @@
     let facultyId = null;
     let institutionId = null;
     let currentInstitution = {};
-    let sectorSelectOptions = ["ALL", "WO", "HBO", "MBO"].map(sector => ({
+    let sectorSelectOptions = ["ALL", "WO", "HBO", "MBO", "OTHER"].map(sector => ({
         name: I18n.t(`catalog.education.${sector}`), value: sector
     }))
     let sector = sectorSelectOptions[0];

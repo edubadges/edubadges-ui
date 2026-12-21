@@ -1549,6 +1549,7 @@ I18n.translations.nl = {
             WO: "WO",
             HBO: "HBO",
             MBO: "MBO",
+            OTHER: "Anders",
             NONE: "SURF",
         },
         studyLoad: {

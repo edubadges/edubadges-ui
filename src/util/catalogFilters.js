@@ -10,6 +10,7 @@ export const educationalLevels = {
     WO: "WO",
     HBO: "HBO",
     MBO: "MBO",
+    OTHER: "OTHER",
     NONE: "NONE"
 }
 
