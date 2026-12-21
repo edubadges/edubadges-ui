@@ -2,7 +2,7 @@
     import {onMount} from "svelte";
     import I18n from "i18n-js";
     import {navigate, Route, Router} from "svelte-routing";
-    import {Login, NotFound, ProcessToken, Student} from "./routes";
+    import {NotFound, ProcessToken, Student} from "./routes";
     import AcceptTerms from "./routes/AcceptTerms.svelte";
     import {Manage, UserPermissions} from "./routes/teachers";
     import BadgesNew from "./routes/teachers/BadgesNew.svelte";
