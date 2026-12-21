@@ -5,28 +5,142 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [9.9.0] - 2026-12-17
+
+Frontend: https://github.com/edubadges/edubadges-ui/releases/tag/v9.9.0</br>
+Backend: https://github.com/edubadges/edubadges-server/releases/tag/v9.9.0
+
+-   Throw an error instead of a string
+-   Reapply "Update public url to use configured backpack url"
+
+## [9.8.0] - 2026-12-09
+
+Frontend: https://github.com/edubadges/edubadges-ui/releases/tag/v9.8.0</br>
+Backend: https://github.com/edubadges/edubadges-server/releases/tag/v9.8.0
+
+-   Also sort faculties and issuers in other places
+-   Revert "Update public url to use configured backpack url"
+-   Sort certain filters alphabetically instead of by count
+-   Change badge class sorting to most recent as default
+-   Make SURF logo in footer a link to www.surf.nl
+-   Update retry logic
+-   Add one retry when something fails
+-   Redirect to home when clicking on logo
+-   Update public url to use configured backpack url
+-   Remove unused endorsement feature from UI (#284)
+-   Add dompurify sanitize to recipient names
+
+## [9.7.0] - 2026-11-23
+
+Frontend: https://github.com/edubadges/edubadges-ui/releases/tag/v9.7.0</br>
+Backend: https://github.com/edubadges/edubadges-server/releases/tag/v9.7.0
+
+-   chore: exclude assertions, institutions, faculties and issuers from app deeplink
+-   Update footer text in Dutch localization
+-   Update footer about text in English locale
+-   feat: redirect student backpack to new external URL
+-   Remove `global` from Landing styles
+-   Revert "Revert landing page visibility temporarily"
+-   chore: added missing contents write permission
+-   feat: store build and build:prod in orphan branch "build"
+-   Add GitHub workflow to run tests
+-   Bump actions/checkout usage in workflows to v7
+-   Bump node to current LTS (24)
+-   Remove png logo for safari
+
+## [9.5.0] - 2026-10-09
+
+Frontend: https://github.com/edubadges/edubadges-ui/releases/tag/v9.5.0</br>
+Backend: https://github.com/edubadges/edubadges-server/releases/tag/v9.5.0
+
+-   chore: update apple app site associations for deeplink fix
+
+## [9.4.0] - 2026-09-24
+
+Frontend: https://github.com/edubadges/edubadges-ui/releases/tag/v9.4.0</br>
+Backend: https://github.com/edubadges/edubadges-server/releases/tag/v9.4.0
+
+-   Revert landing page visibility temporarily
+-   Improve handling of archived badges
+-   Switch from matching virtualOrganisations by entityId matching by name
+-   Reformat code for readability
+-   chore: removed validator info from /version/info endpoint
+-   chore: removed variant (such as unime) from wallet import button and text
+-   chore: removed wwwallet import as we do not focus on wwwallet at the moment for demo purposes
+-   Update logo redirect to landing page
+-   Update locale texts for landing page
+-   Only display name in claim confirmation when awarded via email
+-   Nest the media query into the relevant selector
+-   Add app store links and scroll
+-   feat: changed request mapping for ob3WalletImport to use badge entity id
+-   Fix translations
+-   Redirect to welcome page after logout
+-   Ensure space is reserved for images while loading
+-   Further optimize PNGs with lossy compression
+-   Add flex grow to footer links
+-   Update badge aside and adjust line
+-   Update image for portal and optimize PNGs
+-   Update translations to remove todos
+-   Remove redirect to Login
+-   Add missing closing div
+-   Add login link for issuer portal in main
+-   Update backpack login link
+-   Update navigation classes to make it responsive
+-   Fix outline button text color
+-   Update routing
+-   Add login link
+-   Add links and translations
+-   Improve spacing and responsive styling
+-   Replace buttons by anchor tags
+-   Add line background
+-   Fix indentation
+-   Make language toggle work
+-   Improve lock icon background color
+-   Slight CSS refactoring and remove trailing whitespaces
+-   Add background medals
+-   Improve translations
+-   Merge pull request #248 from edubadges/feature/landing-page-nav
+-   Improve button styling and add button to issuer portal section
+-   Improve content styling, add wave background and lock icon
+-   Add footer
+-   Update nav styles
+-   Add nunito font as default
+-   Add translation logic to landing.js
+-   Initial entry of main content
+-   Setup basic navigation bar
+-   Revert changes in App.svelte
+-   Split entrypoint to avoid css leakage
+-   Add initial routing for landing page.
+
+## [9.2.0] - 2026-07-22
+
+Frontend: https://github.com/edubadges/edubadges-ui/releases/tag/v9.2.0</br>
+Backend: https://github.com/edubadges/edubadges-server/releases/tag/v9.2.0
+
+-   Disable edit button for archived entities
+-   Using prod bool to determine whether to enable piwik
+
 ## [9.1.0] - 2026-06-15
 
 Frontend: https://github.com/edubadges/edubadges-ui/releases/tag/v9.1.0</br>
 Backend: https://github.com/edubadges/edubadges-server/releases/tag/v9.1.0
 
--  Remove unused revoke direct awards call
--  Update nlqf url
--  Remove lti import field from direct award creation
--  Add guard for deleted da eppn
--  Add wrongfully removed import statement back
--  Remove validate badge call
--  build(deps): bump dompurify from 3.3.1 to 3.4.0
--  uild(deps): bump lodash from 4.17.23 to 4.18.1
--  build(deps): bump lodash-es from 4.17.23 to 4.18.1
--  build(deps): bump node-forge from 1.3.2 to 1.4.0
--  Remove lti context argument in create direct award calls
--  Update url for the micro credentials framework
--  Update minimum time investment to 28 hours
--  Remove warning when entity form is a copy
--  Allow save draft for copied badge classes
--  Update the micro credential quality assurance text
-  
+-   Remove unused revoke direct awards call
+-   Update nlqf url
+-   Remove lti import field from direct award creation
+-   Add guard for deleted da eppn
+-   Add wrongfully removed import statement back
+-   Remove validate badge call
+-   build(deps): bump dompurify from 3.3.1 to 3.4.0
+-   uild(deps): bump lodash from 4.17.23 to 4.18.1
+-   build(deps): bump lodash-es from 4.17.23 to 4.18.1
+-   build(deps): bump node-forge from 1.3.2 to 1.4.0
+-   Remove lti context argument in create direct award calls
+-   Update url for the micro credentials framework
+-   Update minimum time investment to 28 hours
+-   Remove warning when entity form is a copy
+-   Allow save draft for copied badge classes
+-   Update the micro credential quality assurance text
 
 ## [9.0.1] - 2026-05-07
 
