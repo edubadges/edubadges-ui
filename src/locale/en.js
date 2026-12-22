@@ -1542,6 +1542,7 @@ I18n.translations.en = {
             WO: "WO",
             HBO: "HBO",
             MBO: "MBO",
+            OTHER: "Other",
             NONE: "SURF",
         },
         studyLoad: {
